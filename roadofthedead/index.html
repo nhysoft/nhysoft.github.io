@@ -200,7 +200,7 @@
             align-items: center;
             justify-content: center;
             gap: 22px;
-            padding: 64px 20px calc(150px + env(safe-area-inset-bottom));
+            padding: 64px 20px calc(80px + env(safe-area-inset-bottom));
             text-align: center;
         }
 
@@ -444,46 +444,7 @@
 
         @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
-        /* ---------- Road + speedometer ---------- */
-        .road {
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 130px;
-            perspective: 220px;
-            z-index: -1;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .road .plane {
-            position: absolute;
-            left: -50%;
-            right: -50%;
-            bottom: -40px;
-            height: 420px;
-            transform: rotateX(72deg);
-            transform-origin: bottom;
-            background:
-                repeating-linear-gradient(to bottom, transparent 0 40px, rgba(255, 210, 60, .85) 40px 80px) center / 10px 100% no-repeat,
-                linear-gradient(to right, rgba(255, 255, 255, .5) 0 3px, transparent 3px calc(100% - 3px), rgba(255, 255, 255, .5) calc(100% - 3px)) center / 60% 100% no-repeat,
-                linear-gradient(#1a1414, #2b2220);
-            animation: road .5s linear infinite;
-        }
-
-        @keyframes road {
-            from { background-position: center 0, center, center; }
-            to { background-position: center 80px, center, center; }
-        }
-
-        .road::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(var(--ink), transparent 55%);
-        }
-
+        /* ---------- Speedometer ---------- */
         .gauge {
             position: fixed;
             right: 14px;
@@ -544,7 +505,6 @@
     <canvas id="fx"></canvas>
     <div class="flash" id="flash"></div>
     <div class="drips" id="drips"></div>
-    <div class="road"><div class="plane"></div></div>
 
     <main id="main">
         <div class="icon-wrap"><img src="icon.webp" alt="Road Of The Dead app icon" width="132" height="132"></div>
