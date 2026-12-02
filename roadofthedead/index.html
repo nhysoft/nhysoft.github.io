@@ -444,26 +444,6 @@
 
         @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
-        .countdown {
-            min-height: 20px;
-            font-size: 14px;
-            letter-spacing: 1px;
-            color: var(--ash);
-        }
-
-        .countdown b { color: var(--blood-hi); font-size: 16px; }
-
-        .countdown button {
-            margin-left: 8px;
-            padding: 2px 10px;
-            font: inherit;
-            color: var(--bone);
-            background: transparent;
-            border: 1px solid rgba(255, 255, 255, .3);
-            border-radius: 20px;
-            cursor: pointer;
-        }
-
         /* ---------- Road + speedometer ---------- */
         .road {
             position: fixed;
@@ -588,8 +568,6 @@
                 <span class="arrow" aria-hidden="true">&rsaquo;</span>
             </a>
         </div>
-
-        <p class="countdown" id="countdown" aria-live="polite"></p>
     </main>
 
     <svg class="gauge" viewBox="0 0 100 60" aria-hidden="true">
@@ -615,25 +593,21 @@
             var android = document.getElementById("android");
             var stores = document.getElementById("stores");
             var main = document.getElementById("main");
-            var target = null;
 
             document.getElementById("year").textContent = new Date().getFullYear();
 
             // Put the store for this device first and make it the big glowing one.
             if (isIOS) {
                 ios.classList.add("primary");
-                target = ios;
             } else if (isAndroid) {
                 android.classList.add("primary");
                 stores.insertBefore(android, ios);
-                target = android;
             }
 
             // Tap: ripple + screen shake, then open the store.
             [ios, android].forEach(function (btn) {
                 btn.addEventListener("click", function (e) {
                     e.preventDefault();
-                    stopCountdown();
                     var r = btn.getBoundingClientRect();
                     var size = Math.max(r.width, r.height);
                     var dot = document.createElement("span");
@@ -649,34 +623,6 @@
                     setTimeout(function () { location.href = btn.href; }, reduce ? 0 : 380);
                 });
             });
-
-            // Auto-open the matching store after a short countdown (cancellable).
-            var cd = document.getElementById("countdown");
-            var timer = null;
-            function stopCountdown() {
-                if (timer) { clearInterval(timer); timer = null; }
-                cd.textContent = "";
-            }
-            if (target) {
-                var left = 5;
-                var name = target === ios ? "App Store" : "Google Play";
-                var render = function () {
-                    cd.innerHTML = "Opening " + name + " in <b>" + left + "</b>&hellip;";
-                    var b = document.createElement("button");
-                    b.type = "button";
-                    b.textContent = "Stay here";
-                    b.onclick = stopCountdown;
-                    cd.appendChild(b);
-                };
-                setTimeout(function () {
-                    render();
-                    timer = setInterval(function () {
-                        left--;
-                        if (left <= 0) { stopCountdown(); location.href = target.href; return; }
-                        render();
-                    }, 1000);
-                }, 1500);
-            }
 
             if (reduce) return;
 
