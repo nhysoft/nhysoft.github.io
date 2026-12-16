@@ -1,882 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--<< Header Area >>-->
-
 <head>
-    <!-- ========== Meta Tags ========== -->
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="author" content="DUNV">
-    <meta name="description"
-        content="DUNV builds simple, fun mobile apps for iPhone, iPad and Android: Ms Paint, a pixel-friendly drawing app, and 3D Pinball Space Cadet, the classic space cadet pinball table.">
+    <title>DUNV Games - Grow Island, Grow Cube, Road Of The Dead, The Impossible Quiz, Mineload</title>
+    <meta name="description" content="Small, fun games for iPhone, iPad and Android by DUNV: Grow Island Retro, Grow Cube, Road Of The Dead 1, The Impossible Quiz and Mineload.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="DUNV - Mobile Apps for iOS & Android">
-    <meta property="og:description" content="Ms Paint and 3D Pinball Space Cadet - simple, fun apps for iPhone, iPad and Android.">
+    <meta property="og:title" content="DUNV Games">
+    <meta property="og:description" content="Grow Island Retro, Grow Cube, Road Of The Dead 1, The Impossible Quiz and Mineload - small, fun games for iPhone, iPad and Android.">
     <meta property="og:url" content="https://nhysoft.github.io/">
-    <meta property="og:image" content="https://nhysoft.github.io/img/paint/ipad-clean.webp">
+    <meta property="og:image" content="https://nhysoft.github.io/img/games/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="assets/images/logo/dunv-icon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://nhysoft.github.io/">
-    <!-- ======== Page title ============ -->
-    <title>DUNV - Mobile Apps for iOS & Android</title>
-    <!--<< Favcion >>-->
-    <link rel="icon" type="image/svg+xml" href="assets/images/logo/dunv-icon.svg">
-    <!--<< Bootstrap min.css >>-->
-    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
-    <!--<< All Min Css >>-->
-    <link rel="stylesheet" href="assets/css/all.min.css">
-    <!--<< Animate.css >>-->
-    <link rel="stylesheet" href="assets/css/animate.css">
-    <!--<< Magnific popup.css >>-->
-    <link rel="stylesheet" href="assets/css/magnific-popup.css">
-    <!--<< MeanMenu.css >>-->
-    <link rel="stylesheet" href="assets/css/meanmenu.css">
-    <!--<< Swiper Bundle.css >>-->
-    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css">
-    <!--<< NiceSelect.css >>-->
-    <link rel="stylesheet" href="assets/css/nice-select.css">
-    <!--<< Main.css >>-->
-    <link rel="stylesheet" href="assets/css/main.css">
-    <!--<< Custom.css >>-->
-    <link rel="stylesheet" href="assets/css/custom.css">
-</head>
+    <style>
+        :root {
+            --bg: #120e22;
+            --panel: #1d1736;
+            --panel-2: #262046;
+            --line: rgba(255, 255, 255, 0.09);
+            --text: #f4f1ff;
+            --muted: #b7afd6;
+            --accent: #7444fd;
+            --accent-2: #ffc94d;
+            --radius: 22px;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: inherit; }
+        img { max-width: 100%; display: block; }
+        .wrap { width: min(1160px, 92vw); margin: 0 auto; }
 
+        header {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(18, 14, 34, 0.82);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
+        }
+        .bar { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; letter-spacing: 1px; font-size: 20px; }
+        .brand img { width: 36px; height: 36px; }
+        nav { display: flex; gap: 26px; }
+        nav a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; }
+        nav a:hover { color: var(--text); }
+
+        .hero {
+            position: relative;
+            min-height: 78vh;
+            display: flex; align-items: center;
+            background: url("img/games/hero.webp") center / cover no-repeat;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: ""; position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(18, 14, 34, 0.15) 0%, rgba(18, 14, 34, 0.55) 60%, var(--bg) 100%);
+        }
+        .hero .wrap { position: relative; z-index: 1; text-align: center; padding: 90px 0; }
+        .eyebrow {
+            display: inline-block; padding: 6px 14px; border-radius: 99px;
+            background: rgba(116, 68, 253, 0.22); border: 1px solid rgba(116, 68, 253, 0.6);
+            color: #d9ccff; font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+        }
+        .hero h1 { font-size: clamp(40px, 6.5vw, 76px); line-height: 1.05; margin: 22px 0 18px; letter-spacing: -1px; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6); }
+        .hero h1 span { color: var(--accent-2); }
+        .hero p { font-size: clamp(17px, 2vw, 21px); color: #e2dcff; max-width: 640px; margin: 0 auto 34px; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 26px; border-radius: 14px;
+            background: var(--accent); color: #fff; text-decoration: none; font-weight: 700;
+            box-shadow: 0 10px 30px rgba(116, 68, 253, 0.45);
+            transition: transform 0.15s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .icons-row { display: flex; justify-content: center; gap: 14px; margin-top: 42px; flex-wrap: wrap; }
+        .icons-row a { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.18); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); transition: transform 0.15s ease; }
+        .icons-row a:hover { transform: translateY(-4px) rotate(-3deg); }
+
+        section { padding: 90px 0; }
+        .section-head { text-align: center; margin-bottom: 48px; }
+        .section-head h2 { font-size: clamp(30px, 4vw, 44px); margin: 10px 0 8px; }
+        .section-head p { color: var(--muted); margin: 0; font-size: 18px; }
+
+        .games { display: grid; gap: 26px; }
+        .game {
+            display: grid; grid-template-columns: 180px 1fr; gap: 30px; align-items: center;
+            padding: 28px; border-radius: var(--radius);
+            background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+            border: 1px solid var(--line);
+            position: relative; overflow: hidden;
+            scroll-margin-top: 90px;
+        }
+        .game::before {
+            content: ""; position: absolute; inset: -40% auto auto -10%; width: 340px; height: 340px; border-radius: 50%;
+            background: var(--glow, rgba(116, 68, 253, 0.25)); filter: blur(70px); pointer-events: none;
+        }
+        .game img.icon { width: 180px; height: 180px; border-radius: 40px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); position: relative; }
+        .game > div { position: relative; }
+        .game h3 { font-size: 28px; margin: 0 0 4px; }
+        .tagline { color: var(--accent-2); font-weight: 700; margin: 0 0 10px; }
+        .game p.desc { color: #d6d0f0; margin: 0 0 16px; max-width: 640px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .chip { font-size: 12.5px; font-weight: 700; padding: 5px 11px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); border: 1px solid var(--line); color: var(--muted); }
+        .stores { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .store {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 18px; border-radius: 12px; text-decoration: none;
+            background: #000; border: 1px solid rgba(255, 255, 255, 0.22); color: #fff;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .store:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.5); }
+        .store svg { width: 22px; height: 22px; flex: none; }
+        .store small { display: block; font-size: 10.5px; opacity: 0.8; line-height: 1.1; }
+        .store strong { display: block; font-size: 16px; line-height: 1.2; }
+        .store.soon { background: rgba(255, 201, 77, 0.12); border-color: rgba(255, 201, 77, 0.5); color: var(--accent-2); cursor: default; }
+        .store.soon:hover { transform: none; }
+        .more { color: #d9ccff; font-weight: 700; font-size: 14px; margin-left: 4px; }
+
+        .promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .promise div { padding: 24px; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); }
+        .promise b { display: block; font-size: 17px; margin-bottom: 6px; }
+        .promise span { color: var(--muted); font-size: 15px; }
+        .promise i { font-style: normal; font-size: 28px; display: block; margin-bottom: 10px; }
+
+        .contact { text-align: center; padding: 60px 30px; border-radius: var(--radius); background: linear-gradient(135deg, #3b1f8f, #7444fd); }
+        .contact h2 { margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 40px); }
+        .contact p { margin: 0 0 26px; color: #ece6ff; font-size: 18px; }
+        .contact .btn { background: #fff; color: #3b1f8f; box-shadow: none; }
+
+        footer { padding: 40px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 90px; }
+        footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+        footer a { color: var(--muted); text-decoration: none; margin-left: 18px; }
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 860px) {
+            nav { gap: 16px; }
+            nav a.hide-sm { display: none; }
+            .game { grid-template-columns: 1fr; text-align: center; }
+            .game img.icon { margin: 0 auto; width: 150px; height: 150px; border-radius: 34px; }
+            .chips, .stores { justify-content: center; }
+            .game p.desc { margin-left: auto; margin-right: auto; }
+            .promise { grid-template-columns: 1fr 1fr; }
+            footer .wrap { justify-content: center; text-align: center; }
+            footer a { margin: 0 9px; }
+        }
+        @media (max-width: 520px) {
+            .promise { grid-template-columns: 1fr; }
+            nav { gap: 12px; }
+            nav a { font-size: 14px; }
+            .brand { font-size: 17px; }
+            .icons-row { gap: 10px; }
+            .icons-row a { width: 52px; height: 52px; border-radius: 13px; }
+            .game { padding: 22px 18px; }
+        }
+        body { overflow-x: hidden; }
+    </style>
+</head>
 <body>
 
-    <!-- Preloader Start -->
-    <div id="preloader" class="preloader">
-        <div class="animation-preloader">
-            <div class="spinner">
-            </div>
-            <div class="txt-loading">
-                <span data-text-preloader="D" class="letters-loading">D</span>
-                <span data-text-preloader="U" class="letters-loading">U</span>
-                <span data-text-preloader="N" class="letters-loading">N</span>
-                <span data-text-preloader="V" class="letters-loading">V</span>
-            </div>
-            <p class="text-center">Loading</p>
-        </div>
-        <div class="loader">
-            <div class="row">
-                <div class="col-3 loader-section section-left">
-                    <div class="bg"></div>
-                </div>
-                <div class="col-3 loader-section section-left">
-                    <div class="bg"></div>
-                </div>
-                <div class="col-3 loader-section section-right">
-                    <div class="bg"></div>
-                </div>
-                <div class="col-3 loader-section section-right">
-                    <div class="bg"></div>
-                </div>
+<header>
+    <div class="wrap bar">
+        <a class="brand" href="#top"><img src="assets/images/logo/dunv-icon.svg" alt="">DUNV</a>
+        <nav>
+            <a href="#games">Games</a>
+            <a class="hide-sm" href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+    <div class="hero">
+        <div class="wrap">
+            <span class="eyebrow">DUNV Games</span>
+            <h1>Small games.<br><span>Big fun.</span></h1>
+            <p>Build islands, grow tiny worlds, outrun zombies, outsmart impossible questions and dig for the mother lode &ndash; on iPhone, iPad and Android.</p>
+            <a class="btn" href="#games">See our games &darr;</a>
+            <div class="icons-row">
+                <a href="#grow-island" title="Grow Island Retro"><img src="img/games/island.webp" alt="Grow Island Retro"></a>
+                <a href="#grow-cube" title="Grow Cube"><img src="img/games/cube.webp" alt="Grow Cube"></a>
+                <a href="#road-of-the-dead" title="Road Of The Dead 1"><img src="img/games/road.webp" alt="Road Of The Dead 1"></a>
+                <a href="#impossible-quiz" title="The Impossible Quiz"><img src="img/games/quiz.webp" alt="The Impossible Quiz"></a>
+                <a href="#mineload" title="Mineload"><img src="img/games/mineload.webp" alt="Mineload"></a>
             </div>
         </div>
     </div>
 
-    <!-- Mouse Cursor Start -->
-    <div class="mouse-cursor cursor-outer"></div>
-    <div class="mouse-cursor cursor-inner"></div>
+    <section id="games">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Our games</span>
+                <h2>Pick one and play</h2>
+                <p>Quick to start, hard to put down.</p>
+            </div>
 
-    <!-- Back To Top Start -->
-    <button id="back-top" class="back-to-top">
-        <i class="fa-solid fa-chevron-up"></i>
-    </button>
-
-    <!-- Offcanvas Area Start -->
-    <div class="fix-area">
-        <div class="offcanvas__info">
-            <div class="offcanvas__wrapper">
-                <div class="offcanvas__content">
-                    <div class="offcanvas__top mb-5 d-flex justify-content-between align-items-center">
-                        <div class="offcanvas__logo">
-                            <a href="index.html">
-                                <img src="assets/images/logo/dunv-logo.svg" alt="DUNV">
+            <div class="games">
+                <article class="game" id="grow-island" style="--glow: rgba(64, 170, 255, 0.28)">
+                    <img class="icon" src="img/games/island.webp" alt="Grow Island Retro icon">
+                    <div>
+                        <h3>Grow Island Retro</h3>
+                        <p class="tagline">Build an island with the power of engineering!</p>
+                        <p class="desc">A relaxing puzzle about order and cause-and-effect. Tap eight engineering panels &ndash; electrical, mechanical, civil, chemical, computing and more &ndash; and watch the island come to life. Roads appear, cars start driving, a rocket stands up, the volcano wakes&hellip; Can you find the best order?</p>
+                        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Relaxing</span><span class="chip">All ages</span><span class="chip">Offline</span></div>
+                        <div class="stores">
+                            <a class="store" href="https://apps.apple.com/us/app/grow-island-retro/id6831968486" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.73c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.46-.72 1.05-1.46 2.1-2.64 2.12-1.15.02-1.52-.68-2.84-.68-1.32 0-1.73.66-2.82.7-1.13.04-2-1.14-2.72-2.19-1.48-2.140-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.84.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.3zM14.2 5.1c.6-.73 1-1.74.89-2.75-.87.04-1.92.58-2.54 1.3-.56.65-1.050 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>
+                                <span><small>Download on the</small><strong>App Store</strong></span>
                             </a>
-                        </div>
-                        <div class="offcanvas__close">
-                            <button>
-                                <i class="fas fa-times"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <p class="text d-none d-xl-block">
-                        DUNV makes simple, fun mobile apps for iPhone, iPad and Android.
-                    </p>
-                    <div class="mobile-menu fix mb-3"></div>
-                    <div class="offcanvas__contact">
-                        <h4>Contact Info</h4>
-                        <ul>
-                            <li class="d-flex align-items-center">
-                                <div class="offcanvas__contact-icon mr-15">
-                                    <i class="fal fa-envelope"></i>
-                                </div>
-                                <div class="offcanvas__contact-text">
-                                    <a href="mailto:dujacksmith@gmail.com">dujacksmith@gmail.com</a>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-center">
-                                <div class="offcanvas__contact-icon mr-15">
-                                    <i class="fal fa-globe"></i>
-                                </div>
-                                <div class="offcanvas__contact-text">
-                                    <a href="https://nhysoft.github.io/">nhysoft.github.io</a>
-                                </div>
-                            </li>
-                        </ul>
-                        <div class="header-button mt-4">
-                            <a href="#download" class="theme-btn text-center">
-                                <span>Download Apps<i class="fa-solid fa-arrow-right-long"></i></span>
+                            <a class="store" href="https://play.google.com/store/apps/details?id=com.madmaxoo.light" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3l10.2 9.7-10.2 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 8.7l-3.4 3.3 3.4 3.3 3.9-2.2c.9-.5.9-1.7 0-2.2z"/><path fill="#EA4335" d="M13.8 12l-10.2 9.7c.3.2.8.2 1.2 0l12.4-6.4z"/><path fill="#4285F4" d="M13.8 12L17.2 8.7 4.8 2.3c-.4-.2-.9-.2-1.2 0z"/></svg>
+                                <span><small>Get it on</small><strong>Google Play</strong></span>
                             </a>
                         </div>
                     </div>
-                </div>
+                </article>
+
+                <article class="game" id="grow-cube" style="--glow: rgba(120, 220, 110, 0.25)">
+                    <img class="icon" src="img/games/cube.webp" alt="Grow Cube icon">
+                    <div>
+                        <h3>Grow Cube</h3>
+                        <p class="tagline">Build your own little world, one tap at a time.</p>
+                        <p class="desc">A fun and relaxing puzzle adventure. Discover unique elements, watch your cube evolve and see how every choice changes the world around you. Experiment, and find the right order to unlock its full potential.</p>
+                        <div class="chips"><span class="chip">Puzzle</span><span class="chip">Relaxing</span><span class="chip">All ages</span><span class="chip">Offline</span></div>
+                        <div class="stores">
+                            <a class="store" href="https://apps.apple.com/us/app/grow-cube/id6833514126" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.73c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.46-.72 1.05-1.46 2.1-2.64 2.12-1.15.02-1.52-.68-2.84-.68-1.32 0-1.73.66-2.82.7-1.13.04-2-1.14-2.72-2.19-1.48-2.14-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.84.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.3zM14.2 5.1c.6-.73 1-1.74.89-2.75-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>
+                                <span><small>Download on the</small><strong>App Store</strong></span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game" id="road-of-the-dead" style="--glow: rgba(220, 60, 60, 0.28)">
+                    <img class="icon" src="img/games/road.webp" alt="Road Of The Dead 1 icon">
+                    <div>
+                        <h3>Road Of The Dead 1</h3>
+                        <p class="tagline">Drive. Dodge. Survive.</p>
+                        <p class="desc">The city is overrun by zombies and sealed off by the army. You have one beat-up car and one way out: the highway. Floor it, smash through the horde and upgrade your ride to make it out alive.</p>
+                        <div class="chips"><span class="chip">Action</span><span class="chip">Driving</span><span class="chip">13+</span><span class="chip">Offline</span></div>
+                        <div class="stores">
+                            <a class="store" href="https://apps.apple.com/us/app/road-of-the-dead-1/id6839505419" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.73c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.46-.72 1.05-1.46 2.1-2.64 2.12-1.15.02-1.52-.68-2.84-.68-1.32 0-1.73.66-2.82.7-1.13.04-2-1.14-2.72-2.19-1.48-2.14-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.84.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.3zM14.2 5.1c.6-.73 1-1.74.89-2.75-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>
+                                <span><small>Download on the</small><strong>App Store</strong></span>
+                            </a>
+                            <a class="store" href="https://play.google.com/store/apps/details?id=com.udhsoft.ps" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3l10.2 9.7-10.2 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 8.7l-3.4 3.3 3.4 3.3 3.9-2.2c.9-.5.9-1.7 0-2.2z"/><path fill="#EA4335" d="M13.8 12l-10.2 9.7c.3.2.8.2 1.2 0l12.4-6.4z"/><path fill="#4285F4" d="M13.8 12L17.2 8.7 4.8 2.3c-.4-.2-.9-.2-1.2 0z"/></svg>
+                                <span><small>Get it on</small><strong>Google Play</strong></span>
+                            </a>
+                            <a class="more" href="roadofthedead/">More about the game &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game" id="impossible-quiz" style="--glow: rgba(170, 110, 255, 0.3)">
+                    <img class="icon" src="img/games/quiz.webp" alt="The Impossible Quiz icon">
+                    <div>
+                        <h3>The Impossible Quiz</h3>
+                        <p class="tagline">Think you know the answer? Think again.</p>
+                        <p class="desc">A question, four answers &ndash; and most of them are traps. Read carefully, think sideways and try not to lose all your lives on the way to the end.</p>
+                        <div class="chips"><span class="chip">Trivia</span><span class="chip">Brain teaser</span><span class="chip">Funny</span></div>
+                        <div class="stores">
+                            <a class="store" href="https://apps.apple.com/us/app/the-impossible-quiz/id6834638671" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.73c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.46-.72 1.05-1.46 2.1-2.64 2.12-1.15.02-1.52-.68-2.84-.68-1.32 0-1.73.66-2.82.7-1.13.04-2-1.14-2.72-2.19-1.48-2.14-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.84.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.3zM14.2 5.1c.6-.73 1-1.74.89-2.75-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>
+                                <span><small>Download on the</small><strong>App Store</strong></span>
+                            </a>
+                            <a class="store" href="https://play.google.com/store/apps/details?id=com.xoai.create" target="_blank" rel="noopener">
+                                <svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3l10.2 9.7-10.2 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="M17.2 8.7l-3.4 3.3 3.4 3.3 3.9-2.2c.9-.5.9-1.7 0-2.2z"/><path fill="#EA4335" d="M13.8 12l-10.2 9.7c.3.2.8.2 1.2 0l12.4-6.4z"/><path fill="#4285F4" d="M13.8 12L17.2 8.7 4.8 2.3c-.4-.2-.9-.2-1.2 0z"/></svg>
+                                <span><small>Get it on</small><strong>Google Play</strong></span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="game" id="mineload" style="--glow: rgba(255, 190, 70, 0.28)">
+                    <img class="icon" src="img/games/mineload.webp" alt="Mineload icon">
+                    <div>
+                        <h3>Mineload</h3>
+                        <p class="tagline">Dig deep, hit the mother lode.</p>
+                        <p class="desc">Drill down through a planet full of treasure and trouble. Sell your ore, upgrade your pod, watch your fuel &ndash; and find out what is waiting at the core. A pixel-art mining adventure with 8 bosses.</p>
+                        <div class="chips"><span class="chip">Arcade</span><span class="chip">Adventure</span><span class="chip">Pixel art</span><span class="chip">Offline</span></div>
+                        <div class="stores">
+                            <span class="store soon">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.73c.02 2.6 2.28 3.46 2.3 3.47-.02.06-.36 1.24-1.19 2.46-.72 1.05-1.46 2.1-2.64 2.12-1.15.02-1.52-.68-2.84-.68-1.32 0-1.73.66-2.82.7-1.13.04-2-1.14-2.72-2.19-1.48-2.14-2.6-6.04-1.09-8.68.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.84.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.3zM14.2 5.1c.6-.73 1-1.74.89-2.75-.87.04-1.92.58-2.54 1.3-.56.65-1.05 1.68-.92 2.67.97.08 1.96-.49 2.57-1.22z"/></svg>
+                                <span><small>Coming soon to the</small><strong>App Store</strong></span>
+                            </span>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
+    </section>
+
+    <section id="about" style="padding-top: 0">
+        <div class="wrap">
+            <div class="section-head">
+                <span class="eyebrow">Why our games</span>
+                <h2>Made to just play</h2>
+            </div>
+            <div class="promise">
+                <div><i>🎮</i><b>Jump right in</b><span>No sign-up, no account, no login. Open the game and play.</span></div>
+                <div><i>✈️</i><b>Play anywhere</b><span>Our games work offline &ndash; on the bus, on a plane, anywhere.</span></div>
+                <div><i>🔒</i><b>Your data stays yours</b><span>Progress is saved on your device. See our <a href="privacy.html">privacy policy</a>.</span></div>
+                <div><i>📱</i><b>iPhone, iPad &amp; Android</b><span>Built for touch, from small phones to big tablets.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="padding-top: 0">
+        <div class="wrap">
+            <div class="contact">
+                <h2>Questions or feedback?</h2>
+                <p>Found a bug or have an idea for one of our games? We read every email.</p>
+                <a class="btn" href="mailto:dujacksmith@gmail.com">dujacksmith@gmail.com</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>Copyright &copy; <span class="js-year">2026</span> DUNV. All rights reserved.</span>
+        <span><a href="#games">Games</a><a href="privacy.html">Privacy Policy</a><a href="mailto:dujacksmith@gmail.com">Contact</a></span>
     </div>
-    <div class="offcanvas__overlay"></div>
+</footer>
 
-    <!-- Header Section Start -->
-    <header class="header-section-1">
-        <div id="header-sticky" class="header-1">
-            <div class="container">
-                <div class="mega-menu-wrapper">
-                    <div class="header-main">
-                        <div class="header-left">
-                            <div class="logo">
-                                <a href="index.html" class="header-logo">
-                                    <img src="assets/images/logo/dunv-logo.svg" alt="DUNV">
-                                </a>
-                            </div>
-                        </div>
-                        <div class="header-middle">
-                            <div class="mean__menu-wrapper">
-                                <div class="main-menu">
-                                    <nav id="mobile-menu">
-                                        <ul>
-                                            <li class="active"><a href="index.html">Home</a></li>
-                                            <li><a href="#apps">Our Apps</a></li>
-                                            <li><a href="#paint">Ms Paint</a></li>
-                                            <li><a href="#pinball">3D Pinball</a></li>
-                                            <li><a href="#faq">FAQ</a></li>
-                                            <li><a href="privacy.html">Privacy</a></li>
-                                            <li><a href="#contact">Contact</a></li>
-                                        </ul>
-                                    </nav>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="header-right d-flex justify-content-end align-items-center">
-                            <div class="header-button ms-4">
-                                <a href="#download" class="theme-btn">
-                                    <span>
-                                        Download
-                                        <i class="fa-solid fa-arrow-right-long"></i>
-                                    </span>
-                                </a>
-                            </div>
-                            <div class="header__hamburger d-block d-xl-none my-auto">
-                                <div class="sidebar__toggle">
-                                    <i class="fas fa-bars"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Intro Section S T A R T -->
-    <section class="intro-section">
-        <div class="intro-container-wrapper style1">
-            <div class="container">
-                <div class="intro-wrapper style1 fix">
-                    <div class="shape1"><img src="assets/images/shape/introShape1_1.png" alt=""></div>
-                    <div class="shape2"><img src="assets/images/shape/introShape1_2.png" alt=""></div>
-                    <div class="shape3 d-none d-xxl-block cir36"><img src="assets/images/shape/introShape1_3.png" alt=""></div>
-                    <div class="shape4 d-none d-xxl-block cir36"><img src="assets/images/shape/introShape1_4.png" alt=""></div>
-                    <div class="shape5 d-none d-xxl-block cir36"><img src="assets/images/shape/introShape1_5.png" alt=""></div>
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-xl-7 order-2 order-xl-1">
-                                <div class="intro-content">
-                                    <div class="intro-section-title">
-                                        <div class="intro-subtitle">
-                                            <span>iOS</span>&amp; Android Apps <img src="assets/images/icon/fireIcon.svg" alt="">
-                                        </div>
-                                        <h1 class="intro-title wow fadeInUp" data-wow-delay=".2s">Simple, Fun Apps For
-                                            Your Phone &amp; Tablet.</h1>
-                                        <p class="intro-desc wow fadeInUp" data-wow-delay=".4s">DUNV builds small,
-                                            focused mobile apps that are easy to pick up and hard to put down. Draw
-                                            pixel art and doodles with Ms Paint, or relive the classic space cadet table
-                                            in 3D Pinball Space Cadet, on iPhone, iPad and Android.</p>
-                                    </div>
-                                    <div class="btn-wrapper style1 wow fadeInUp" data-wow-delay=".6s">
-                                        <a class="theme-btn" href="#apps">Explore Our Apps
-                                            <i class="fa-solid fa-arrow-right-long"></i>
-                                        </a>
-                                        <a class="theme-btn style2" href="#download">Download Now
-                                            <i class="fa-solid fa-arrow-right-long"></i>
-                                        </a>
-                                    </div>
-                                    <div class="fancy-box-wrapper style1">
-                                        <div class="fancy-box style1 wow fadeInUp" data-wow-delay=".2s">
-                                            <div class="item app-icons">
-                                                <img src="img/paint/icon.webp" alt="Ms Paint icon">
-                                                <img src="img/pinball/icon.webp" alt="3D Pinball Space Cadet icon">
-                                            </div>
-                                            <div class="item">
-                                                <h6>2 Apps</h6>
-                                                <p>Free to download</p>
-                                            </div>
-                                        </div>
-                                        <div class="fancy-box style5 wow fadeInUp" data-wow-delay=".4s">
-                                            <h6>4+</h6>
-                                            <div class="rating">
-                                                <i class="fa-solid fa-child-reaching"></i> Rated for all ages
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-5 order-1 order-xl-2">
-                                <div class="intro-thumb hero-phones">
-                                    <div class="thumbShape1"><img src="assets/images/shape/introThumbShape1_1.png" alt=""></div>
-                                    <div class="thumbShape2"><img src="assets/images/shape/introThumbShape1_2.png" alt=""></div>
-                                    <img class="phone-shot back landscape wow fadeInUp" data-wow-delay=".2s"
-                                        src="img/pinball/tablet-mission.webp" alt="3D Pinball Space Cadet on iPad">
-                                    <img class="phone-shot front img-custom-anim-right wow fadeInUp" data-wow-delay=".4s"
-                                        src="img/paint/phone-layers.webp" alt="Ms Paint layers on iPhone">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Us Section S T A R T -->
-    <section class="about-section section-padding fix" id="about">
-        <div class="about-container-wrapper style1">
-            <div class="container">
-                <div class="about-wrapper style1">
-                    <div class="row gy-5 gx-60 align-items-center">
-                        <div class="col-xl-6">
-                            <div class="about-shots">
-                                <img class="main wow fadeInUp" data-wow-delay=".2s" src="img/paint/ipad-clean.webp"
-                                    alt="Ms Paint on iPad">
-                                <img class="float float-bob-x" src="img/paint/phone-brushes.webp"
-                                    alt="Ms Paint brushes on iPhone">
-                            </div>
-                        </div>
-                        <div class="col-xl-6">
-                            <div class="about-content">
-                                <div class="section-title">
-                                    <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
-                                        About DUNV <img src="assets/images/icon/fireIcon.svg" alt="">
-                                    </div>
-                                    <h2 class="title wow fadeInUp" data-wow-delay=".4s">Small Apps, Made With Care</h2>
-                                    <p class="section-desc wow fadeInUp" data-wow-delay=".6s">DUNV is an independent
-                                        mobile app developer. We focus on lightweight apps that open fast, work
-                                        offline, and do one thing well, whether that is sketching a quick idea or
-                                        chasing a high score.</p>
-                                </div>
-                                <ul class="checklist style1 wow fadeInUp" data-wow-delay=".2s">
-                                    <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Available on iPhone,
-                                        iPad and Android</li>
-                                    <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> No account or sign-up
-                                        required</li>
-                                    <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Free to play, with
-                                        optional ad-free upgrades</li>
-                                </ul>
-                                <a class="theme-btn wow fadeInUp" data-wow-delay=".2s" href="#apps">See Our Apps
-                                    <i class="fa-solid fa-arrow-right-long"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Apps Section S T A R T -->
-    <section class="work-process-section section-padding pt-0 fix" id="apps">
-        <div class="work-process-container-wrapper style1">
-            <div class="container">
-                <div class="section-title text-center mxw-565 mx-auto">
-                    <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
-                        Our Apps <img src="assets/images/icon/fireIcon.svg" alt="">
-                    </div>
-                    <h2 class="title wow fadeInUp" data-wow-delay=".4s">Pick An App And Start Playing</h2>
-                </div>
-                <div class="row gy-4 justify-content-center">
-                    <div class="col-lg-6">
-                        <div class="app-card wow fadeInUp" data-wow-delay=".2s">
-                            <img class="app-icon" src="img/paint/icon.webp" alt="Ms Paint icon">
-                            <div class="app-card-body">
-                                <h3>Ms Paint</h3>
-                                <p class="tagline">Simple Raster Graphics Editor</p>
-                                <p>A fun drawing app for quick everyday image editing, from a few doodles to
-                                    detailed pixel artwork.</p>
-                                <div class="app-meta">
-                                    <span>Graphics &amp; Design</span><span>Rated 4+</span><span>iOS &middot; Android</span>
-                                </div>
-                                <a class="app-link" href="#paint">Learn more <i class="fa-solid fa-arrow-right-long"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="app-card wow fadeInUp" data-wow-delay=".4s">
-                            <img class="app-icon" src="img/pinball/icon.webp" alt="3D Pinball Space Cadet icon">
-                            <div class="app-card-body">
-                                <h3>3D Pinball Space Cadet</h3>
-                                <p class="tagline">The pinball you grew up with</p>
-                                <p>The classic space cadet pinball table: complete missions, rack up points and rise
-                                    through nine fleet ranks.</p>
-                                <div class="app-meta">
-                                    <span>Games &middot; Casual</span><span>Rated 4+</span><span>iOS &middot; Android</span>
-                                </div>
-                                <a class="app-link" href="#pinball">Learn more <i class="fa-solid fa-arrow-right-long"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Ms Paint Section S T A R T -->
-    <section class="advantage-section fix" id="paint">
-        <div class="advantage-container-wrapper style1">
-            <div class="container">
-                <div class="advantage-wrapper style1 section-padding">
-                    <div class="container">
-                        <div class="row gy-5 d-flex align-items-center">
-                            <div class="col-xl-6 order-2 order-xl-1">
-                                <div class="advantage-content">
-                                    <div class="section-title wow fadeInUp" data-wow-delay=".2s">
-                                        <div class="subtitle">
-                                            Ms Paint <img src="assets/images/icon/fireIcon.svg" alt="">
-                                        </div>
-                                        <h2 class="title">Draw, Doodle &amp; Edit In Classic Paint Style</h2>
-                                        <p class="section-desc">Easy for beginners, handy for everyone. Ms Paint brings
-                                            the familiar paint toolbox to your phone and tablet, with modern brushes,
-                                            themes and file formats.</p>
-                                    </div>
-                                    <div class="checklist-wrapper style1 wow fadeInUp" data-wow-delay=".4s">
-                                        <ul class="checklist style1">
-                                            <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Pencil, crayon,
-                                                watercolour, neon, airbrush &amp; more</li>
-                                            <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Shapes, fill,
-                                                eyedropper, zoom &amp; text</li>
-                                            <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Unlimited undo
-                                                &amp; redo</li>
-                                        </ul>
-                                        <ul class="checklist style1">
-                                            <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Full HSV picker
-                                                &amp; custom palettes</li>
-                                            <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> PNG, JPEG, GIF,
-                                                BMP &amp; TIFF</li>
-                                            <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Themes &amp;
-                                                ad-free VIP</li>
-                                        </ul>
-                                    </div>
-                                    <div class="store-badges wow fadeInUp" data-wow-delay=".6s">
-                                        <a href="https://apps.apple.com/us/app/paint-ms/id1619725004" target="_blank"
-                                            rel="noopener"><img src="assets/images/cta/ctaAppleStore1_1.png"
-                                                alt="Download Ms Paint on the App Store"></a>
-                                        <a href="https://play.google.com/store/apps/details?id=com.nhysoft.mspaint"
-                                            target="_blank" rel="noopener"><img
-                                                src="assets/images/cta/ctaplayStore1_1.png"
-                                                alt="Get Ms Paint on Google Play"></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-6 order-1 order-xl-2">
-                                <div class="app-shots">
-                                    <img class="shot-wide wow fadeInDown" data-wow-delay=".4s"
-                                        src="img/paint/ipad-brushes.webp" alt="Ms Paint brush menu on iPad">
-                                    <img class="shot-phone img-custom-anim-right wow fadeInRight" data-wow-delay=".6s"
-                                        src="img/paint/phone-shapes.webp" alt="Ms Paint shapes on iPhone">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3D Pinball Section S T A R T -->
-    <section class="advantage-section section-padding fix" id="pinball">
-        <div class="container">
-            <div class="row gy-5 d-flex align-items-center">
-                <div class="col-xl-6">
-                    <div class="app-shots pinball">
-                        <img class="shot-wide wow fadeInUp" data-wow-delay=".2s" src="img/pinball/tablet-refueled.webp"
-                            alt="3D Pinball Space Cadet table, ship re-fueled">
-                        <img class="shot-landscape wow fadeInUp" data-wow-delay=".4s" src="img/pinball/phone-gameover.webp"
-                            alt="3D Pinball Space Cadet game over screen on a phone">
-                    </div>
-                </div>
-                <div class="col-xl-6">
-                    <div class="advantage-content">
-                        <div class="section-title wow fadeInUp" data-wow-delay=".2s">
-                            <div class="subtitle">
-                                3D Pinball Space Cadet <img src="assets/images/icon/fireIcon.svg" alt="">
-                            </div>
-                            <h2 class="title">The Pinball You Grew Up With</h2>
-                            <p class="section-desc">Join the space fleet and complete missions to increase your
-                                rank, from Cadet all the way to Fleet Admiral. Hit the mission targets, launch up the
-                                ramp and keep the fuel lights burning.</p>
-                        </div>
-                        <div class="checklist-wrapper style1 wow fadeInUp" data-wow-delay=".4s">
-                            <ul class="checklist style1">
-                                <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Faithful 3D space cadet
-                                    table</li>
-                                <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Missions &amp; 9 fleet
-                                    ranks</li>
-                            </ul>
-                            <ul class="checklist style1">
-                                <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Game controller
-                                    support</li>
-                                <li><img src="assets/images/icon/checkmarkIcon.svg" alt=""> Plays fully offline</li>
-                            </ul>
-                        </div>
-                        <div class="store-badges wow fadeInUp" data-wow-delay=".6s">
-                            <a href="https://apps.apple.com/us/app/3d-pinball-space/id6455495086" target="_blank"
-                                rel="noopener"><img src="assets/images/cta/ctaAppleStore1_1.png"
-                                    alt="Download 3D Pinball Space Cadet on the App Store"></a>
-                            <a href="https://play.google.com/store/apps/details?id=com.uhdsoft.Fireworks"
-                                target="_blank" rel="noopener"><img src="assets/images/cta/ctaplayStore1_1.png"
-                                    alt="Get 3D Pinball Space Cadet on Google Play"></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Gallery Section S T A R T -->
-    <section class="gallery-section section-padding pt-0 fix">
-        <div class="container">
-            <div class="section-title text-center mxw-565 mx-auto">
-                <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
-                    Screenshots <img src="assets/images/icon/fireIcon.svg" alt="">
-                </div>
-                <h2 class="title wow fadeInUp" data-wow-delay=".4s">Ms Paint &amp; 3D Pinball Space Cadet</h2>
-            </div>
-            <div class="row gy-4">
-                <div class="col-lg-8">
-                    <a class="gallery-item img-popup" href="img/paint/ipad-clean.webp">
-                        <img src="img/paint/ipad-clean.webp" alt="Night sky cat drawn in Ms Paint on iPad">
-                    </a>
-                </div>
-                <div class="col-lg-4 col-6">
-                    <a class="gallery-item tall img-popup" href="img/paint/phone-grass.webp">
-                        <img src="img/paint/phone-grass.webp" alt="Ms Paint layers panel on iPhone">
-                    </a>
-                </div>
-                <div class="col-lg-6 col-6">
-                    <a class="gallery-item img-popup" href="img/paint/ipad-file.webp">
-                        <img src="img/paint/ipad-file.webp" alt="Ms Paint file menu on iPad">
-                    </a>
-                </div>
-                <div class="col-lg-6">
-                    <a class="gallery-item img-popup" href="img/paint/ipad-brushes.webp">
-                        <img src="img/paint/ipad-brushes.webp" alt="Ms Paint brushes on iPad">
-                    </a>
-                </div>
-                <div class="col-lg-6">
-                    <a class="gallery-item img-popup" href="img/pinball/tablet-mission.webp">
-                        <img src="img/pinball/tablet-mission.webp" alt="3D Pinball Space Cadet mission screen on iPad">
-                    </a>
-                </div>
-                <div class="col-lg-6">
-                    <a class="gallery-item img-popup" href="img/pinball/phone-gameover.webp">
-                        <img src="img/pinball/phone-gameover.webp" alt="3D Pinball Space Cadet game over on a phone">
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Work Process Section S T A R T -->
-    <section class="work-process-section section-padding pt-0 fix">
-        <div class="work-process-container-wrapper style1">
-            <div class="container">
-                <div class="section-title text-center mxw-565 mx-auto">
-                    <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
-                        How It Works <img src="assets/images/icon/fireIcon.svg" alt="">
-                    </div>
-                    <h2 class="title wow fadeInUp" data-wow-delay=".4s">Get Started In Three Easy Steps</h2>
-                </div>
-                <div class="work-process-wrapper style1">
-                    <div class="shape"><img src="assets/images/shape/workProcessShape1_1.png" alt=""></div>
-                    <div class="row">
-                        <div class="col-xl-4">
-                            <div class="work-process-box style1 wow fadeInUp" data-wow-delay=".2s">
-                                <div class="step">STEP - 01</div>
-                                <div class="title">Download For Free</div>
-                                <div class="text">Get the app from the App Store or Google Play</div>
-                            </div>
-                        </div>
-                        <div class="col-xl-4">
-                            <div class="work-process-box style1 child2 wow fadeInUp" data-wow-delay=".4s">
-                                <div class="step">STEP - 02</div>
-                                <div class="title">Open &amp; Play</div>
-                                <div class="text">No account needed, start drawing or playing right away</div>
-                            </div>
-                        </div>
-                        <div class="col-xl-4">
-                            <div class="work-process-box style1 wow fadeInUp" data-wow-delay=".6s">
-                                <div class="step">STEP - 03</div>
-                                <div class="title">Go Ad-Free</div>
-                                <div class="text">Optionally upgrade to remove ads and unlock extras</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Counter Section S T A R T -->
-    <div class="counter-section fix">
-        <div class="counter-container-wrapper style1">
-            <div class="container">
-                <div class="counter-wrapper style1 section-padding"
-                    data-bg-src="assets/images/shape/counterShape1_1.png">
-                    <div class="shape"></div>
-                    <div class="container">
-                        <div class="row gy-5">
-                            <div class="col-xl-3 col-md-6 d-flex justify-content-center">
-                                <div class="counter-box style1 wow fadeInUp" data-wow-delay=".2s">
-                                    <div class="counter">
-                                        <span class="counter-number">2</span>
-                                    </div>
-                                    <p class="text">Apps published on iOS and Android</p>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 d-flex justify-content-center">
-                                <div class="counter-box style1 wow fadeInUp" data-wow-delay=".4s">
-                                    <div class="counter">
-                                        <span class="counter-number">3</span>
-                                    </div>
-                                    <p class="text">Device types: iPhone, iPad and Android</p>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 d-flex justify-content-center">
-                                <div class="counter-box style1 wow fadeInUp" data-wow-delay=".6s">
-                                    <div class="counter">
-                                        <span class="counter-number">5</span>
-                                    </div>
-                                    <p class="text">Image formats supported in Ms Paint</p>
-                                </div>
-                            </div>
-                            <div class="col-xl-3 col-md-6 d-flex justify-content-center">
-                                <div class="counter-box style1 wow fadeInUp" data-wow-delay=".8s">
-                                    <div class="counter">
-                                        <span class="counter-number">9</span>
-                                    </div>
-                                    <p class="text">Fleet ranks to earn in 3D Pinball Space Cadet</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Faq Section S T A R T -->
-    <section class="faq-section section-padding fix" id="faq">
-        <div class="container">
-            <div class="faq-wrapper style1">
-                <div class="row gy-5 gy-xl-0 gx-60 d-flex align-items-start">
-                    <div class="col-xl-6">
-                        <div class="faq-content style1">
-                            <div class="section-title">
-                                <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
-                                    FAQs <img src="assets/images/icon/fireIcon.svg" alt="">
-                                </div>
-                                <h2 class="title wow fadeInUp" data-wow-delay=".4s">Frequently Asked Questions</h2>
-                                <p class="section-desc wow fadeInUp" data-wow-delay=".6s">Quick answers about our
-                                    apps. Can't find what you need? Email us at
-                                    <a href="mailto:dujacksmith@gmail.com">dujacksmith@gmail.com</a>.</p>
-                            </div>
-                            <div class="faq-accordion">
-                                <div class="accordion" id="accordion">
-                                    <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".3s">
-                                        <h5 class="accordion-header">
-                                            <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                                                data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
-                                                Are the apps free?
-                                            </button>
-                                        </h5>
-                                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#accordion">
-                                            <div class="accordion-body">
-                                                Yes. Ms Paint and 3D Pinball Space Cadet are free to download and use. They
-                                                show ads, and offer optional in-app purchases (such as VIP in Ms Paint)
-                                                that remove ads and unlock extra content.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".4s">
-                                        <h5 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false"
-                                                aria-controls="faq2">
-                                                Which devices are supported?
-                                            </button>
-                                        </h5>
-                                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#accordion">
-                                            <div class="accordion-body">
-                                                Both apps are available for iPhone on the App Store and for Android
-                                                phones on Google Play. Ms Paint is also designed for iPad.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".5s">
-                                        <h5 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false"
-                                                aria-controls="faq3">
-                                                Do I need an account?
-                                            </button>
-                                        </h5>
-                                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#accordion">
-                                            <div class="accordion-body">
-                                                No. There is no sign-up or login. Your drawings stay on your device
-                                                unless you choose to save them to Photos or share them.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".6s">
-                                        <h5 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false"
-                                                aria-controls="faq4">
-                                                How do I restore a purchase?
-                                            </button>
-                                        </h5>
-                                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#accordion">
-                                            <div class="accordion-body">
-                                                Sign in with the same Apple ID or Google account you used to buy, then
-                                                tap "Restore Purchases" in the app's settings or VIP screen. Payments
-                                                and refunds are handled by Apple and Google.
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="accordion-item mb-3 wow fadeInUp" data-wow-delay=".7s">
-                                        <h5 class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button"
-                                                data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false"
-                                                aria-controls="faq5">
-                                                What data do the apps collect?
-                                            </button>
-                                        </h5>
-                                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#accordion">
-                                            <div class="accordion-body">
-                                                We do not collect personal information ourselves. Our advertising
-                                                partner (Google AdMob) may use device identifiers to show ads. Read
-                                                the full details in our <a href="privacy.html">Privacy Policy</a>.
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-6">
-                        <div class="faq-shots">
-                            <img class="wow fadeInUp" data-wow-delay=".2s" src="img/paint/phone-grass.webp"
-                                alt="Ms Paint on iPhone">
-                            <img class="float-bob-x" src="img/paint/phone-brushes.webp" alt="Ms Paint brushes on iPhone">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Cta Section S T A R T -->
-    <section class="cta-section" id="download">
-        <div class="cta-container-wrapper style1">
-            <div class="container">
-                <div class="cta-wrapper style1 section-padding fix">
-                    <div class="shape1 d-none d-xxl-block"><img src="assets/images/shape/ctaShape1_1.png" alt=""></div>
-                    <div class="shape2 d-none d-xxl-block"><img src="assets/images/shape/ctaShape1_2.png" alt=""></div>
-                    <div class="shape3 d-none d-xxl-block"><img src="assets/images/shape/ctaShape1_3.png" alt=""></div>
-                    <div class="shape4 d-none d-xxl-block"><img src="assets/images/shape/ctaShape1_4.png" alt=""></div>
-                    <div class="container">
-                        <div class="row gy-5 align-items-center">
-                            <div class="col-xl-8 order-2 order-xl-1">
-                                <div class="cta-content">
-                                    <div class="section-title">
-                                        <div class="subtitle text-white bg2 wow fadeInUp" data-wow-delay=".2s">
-                                            Download <img src="assets/images/icon/fireIcon.svg" alt="">
-                                        </div>
-                                        <h2 class="title text-white wow fadeInUp" data-wow-delay=".4s">Get Our Apps
-                                            Free On iOS &amp; Android</h2>
-                                        <p class="section-desc text-white mxw-651 wow fadeInUp" data-wow-delay=".6s">
-                                            Available now on the App Store and Google Play.</p>
-                                    </div>
-                                    <div class="cta-apps">
-                                        <div class="cta-app">
-                                            <img class="icon" src="img/paint/icon.webp" alt="">
-                                            <span class="name">Ms Paint</span>
-                                            <a href="https://apps.apple.com/us/app/paint-ms/id1619725004"
-                                                target="_blank" rel="noopener"><img
-                                                    src="assets/images/cta/ctaAppleStore1_1.png"
-                                                    alt="Ms Paint on the App Store"></a>
-                                            <a href="https://play.google.com/store/apps/details?id=com.nhysoft.mspaint"
-                                                target="_blank" rel="noopener"><img
-                                                    src="assets/images/cta/ctaplayStore1_1.png"
-                                                    alt="Ms Paint on Google Play"></a>
-                                        </div>
-                                        <div class="cta-app">
-                                            <img class="icon" src="img/pinball/icon.webp" alt="">
-                                            <span class="name">3D Pinball Space Cadet</span>
-                                            <a href="https://apps.apple.com/us/app/3d-pinball-space/id6455495086"
-                                                target="_blank" rel="noopener"><img
-                                                    src="assets/images/cta/ctaAppleStore1_1.png"
-                                                    alt="3D Pinball Space Cadet on the App Store"></a>
-                                            <a href="https://play.google.com/store/apps/details?id=com.uhdsoft.Fireworks"
-                                                target="_blank" rel="noopener"><img
-                                                    src="assets/images/cta/ctaplayStore1_1.png"
-                                                    alt="3D Pinball Space Cadet on Google Play"></a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-xl-4 order-1 order-xl-2">
-                                <div class="cta-thumb cta-phone wow fadeInUp" data-wow-delay=".2s">
-                                    <img src="img/paint/phone-layers.webp" alt="Ms Paint on iPhone">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer Section    S T A R T -->
-    <footer class="footer-section position-relative" id="contact">
-        <div class="footer-widgets-wrapper style1 fix">
-            <div class="shape1"><img src="assets/images/shape/footerShape1_1.png" alt=""></div>
-            <div class="shape2"><img src="assets/images/shape/footerShape1_2.png" alt=""></div>
-            <div class="shape3"><img src="assets/images/shape/footerShape1_3.png" alt=""></div>
-            <div class="container">
-                <div class="row">
-                    <div class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".2s">
-                        <div class="single-footer-widget">
-                            <div class="widget-head">
-                                <a href="index.html">
-                                    <img src="assets/images/logo/dunv-logo.svg" alt="DUNV">
-                                </a>
-                            </div>
-                            <div class="footer-content">
-                                <p>
-                                    Simple, fun mobile apps for iPhone, iPad and Android.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-4 col-md-6 ps-lg-5 wow fadeInUp" data-wow-delay=".4s">
-                        <div class="single-footer-widget">
-                            <div class="widget-head">
-                                <h3> Pages </h3>
-                            </div>
-                            <ul class="list-area">
-                                <li><a href="index.html">Home</a></li>
-                                <li><a href="#apps">Our Apps</a></li>
-                                <li><a href="#faq">FAQ</a></li>
-                                <li><a href="privacy.html">Privacy Policy</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-xl-2 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay=".6s">
-                        <div class="single-footer-widget">
-                            <div class="widget-head">
-                                <h3> Apps </h3>
-                            </div>
-                            <ul class="list-area">
-                                <li><a href="#paint">Ms Paint</a></li>
-                                <li><a href="#pinball">3D Pinball Space Cadet</a></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="col-xl-4 col-lg-4 col-md-6">
-                        <div class="single-footer-widget">
-                            <div class="contact-box">
-                                <div class="subtitle">Contact</div>
-                                <div class="widget-head">Questions or feedback?</div>
-                                <div class="text">We read every email and usually reply within a few days.</div>
-                                <div class="info">
-                                    <div class="icon"><i class="fa-regular fa-envelope"></i></div>
-                                    <div class="link">
-                                        <a href="mailto:dujacksmith@gmail.com">dujacksmith@gmail.com</a>
-                                    </div>
-                                </div>
-                                <div class="info">
-                                    <div class="icon"><i class="fa-regular fa-globe"></i></div>
-                                    <div class="link">
-                                        <a href="https://nhysoft.github.io/">nhysoft.github.io</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="footer-bottom style1">
-            <div class="container">
-                <div class="footer-wrapper d-flex align-items-center justify-content-between">
-                    <p>
-                        Copyright &copy; <span class="js-year">2026</span> DUNV. All rights reserved.
-                    </p>
-                    <ul class="social-links">
-                        <li><a href="privacy.html">Privacy</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-
-
-    <!--<< All JS Plugins >>-->
-    <script src="assets/js/jquery-3.7.1.min.js"></script>
-    <!--<< Bootstrap Js >>-->
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
-    <!--<< Waypoints Js >>-->
-    <script src="assets/js/jquery.waypoints.js"></script>
-    <!--<< Counterup Js >>-->
-    <script src="assets/js/jquery.counterup.min.js"></script>
-    <!--<< Viewport Js >>-->
-    <script src="assets/js/viewport.jquery.js"></script>
-    <!--<< Tilt Js >>-->
-    <script src="assets/js/tilt.min.js"></script>
-    <!--<< Swiper Slider Js >>-->
-    <script src="assets/js/swiper-bundle.min.js"></script>
-    <!--<< MeanMenu Js >>-->
-    <script src="assets/js/jquery.meanmenu.min.js"></script>
-    <!--<< Magnific popup Js >>-->
-    <script src="assets/js/magnific-popup.min.js"></script>
-    <!--<< Wow Animation Js >>-->
-    <script src="assets/js/wow.min.js"></script>
-    <!--<< NIce Select Js >>-->
-    <script src="assets/js/nice-select.min.js"></script>
-    <!--<< Main.js >>-->
-    <script src="assets/js/main.js"></script>
-    <script>
-        document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-    </script>
+<script>
+    document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+</script>
 </body>
-
 </html>
